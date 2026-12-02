@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WHO I AM 个人设计作品集，展示视觉、数字体验与动态图像的概念作品。">
+  <meta name="theme-color" content="#ffffff">
+  <title>WHO I AM · 个人作品集</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">跳至作品</a>
+  <header class="header">
+    <a class="brand" href="#home" aria-label="WHO I AM 首页"><span class="mark" aria-hidden="true">✳</span> WHO I AM<span class="period" aria-hidden="true">.</span></a>
+    <nav aria-label="主导航">
+      <a href="#home" aria-current="location">首页</a>
+      <a href="#work">作品</a>
+      <a href="#about">关于</a>
+    </nav>
+    <a class="nav-action" href="#work">浏览作品 <span aria-hidden="true">✦</span></a>
+  </header>
+
+  <main>
+    <section id="home" class="opening" aria-labelledby="hero-title">
+      <div class="stage">
+        <div class="hero">
+          <div class="hero-top"><span><i></i> INDEPENDENT PORTFOLIO</span><span>AIGC视觉 / 营销视觉 / 品牌规范</span></div>
+          <div class="hero-type" id="hero-title" role="heading" aria-level="1"><span>Design in</span> <em>Visual<span class="period">.</span></em></div>
+          <div class="hero-picture">
+            <video id="hero-video" src="assets/hero.mp4" poster="assets/hero.jpg" muted loop playsinline preload="metadata" aria-label="首页视频"></video>
+            <div id="hero-video-controls" class="hero-video-controls" hidden>
+              <button id="hero-video-sound" type="button" aria-controls="hero-video">开启声音</button>
+              <button id="hero-video-play" type="button" aria-controls="hero-video" aria-label="播放首页视频"><span aria-hidden="true">▶</span></button>
+            </div>
+            <span class="image-label">FORM STUDY / 01</span><span class="image-mark" aria-hidden="true">✳</span>
+          </div>
+          <div class="hero-bottom"><span>个人设计作品集</span><a href="#work">向下探索 <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="sequence" aria-hidden="true">
+          <div class="track track-one"></div><div class="track track-two"></div>
+          <div class="sequence-type"><span>Design in</span><em>Visual<span class="period">.</span></em></div>
+          <div class="flight" id="flight"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="work wrap" aria-labelledby="work-title">
+      <div class="section-top"><span><i></i> PROJECT INDEX</span><span>01—06 / 概念作品</span></div>
+      <div class="work-heading"><h2 id="work-title">Selected <em>work<span class="period">.</span></em></h2><p>作品精选</p></div>
+      <div class="grid" id="projects"></div>
+    </section>
+
+    <section class="landscape wrap" aria-labelledby="landscape-title">
+      <h2 id="landscape-title" class="showcase-title" lang="en">
+        <span class="landscape-title-line"><span>A place to showcase your</span></span>
+        <span class="landscape-title-line"><em>masterpieces</em></span>
+      </h2>
+      <div class="landscape-gallery">
+        <div class="landscape-viewport">
+          <ul id="landscape-stage" class="landscape-stage" aria-label="横版作品">
+            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-01.png" aria-haspopup="dialog"><img src="assets/landscape-01.png" alt="循光而来，红橙灯光下的秀场人群" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-02.png" aria-haspopup="dialog"><img src="assets/landscape-02.png" alt="向新而生，红色背景下的模特群像" width="1920" height="1281" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-03.png" aria-haspopup="dialog"><img src="assets/landscape-03.png" alt="与美相逢，暖色灯光下的时装群像" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-04.png" aria-haspopup="dialog"><img src="assets/landscape-04.png" alt="如约而至，牛仔造型模特与同伴合影" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-05.png" aria-haspopup="dialog"><img src="assets/landscape-05.png" alt="超级登山家，四位模特的户外服饰合影" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-06.png" aria-haspopup="dialog"><img src="assets/landscape-06.png" alt="超级登山家，四位模特并排向前" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-07.png" aria-haspopup="dialog"><img src="assets/landscape-07.png" alt="超级登山家旅行系列，模特佩戴墨镜和针织帽" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-08.png" aria-haspopup="dialog"><img src="assets/landscape-08.png" alt="超级登山家，四位模特跃起的户外服饰海报" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+          </ul>
+        </div>
+        <div class="landscape-controls" hidden>
+          <div class="landscape-caption"><span id="landscape-series-name"></span><span id="landscape-position"></span></div>
+          <div class="landscape-buttons" role="group" aria-label="横版作品浏览">
+            <button type="button" id="landscape-prev" aria-label="上一张横版作品" aria-controls="landscape-stage">←</button>
+            <button type="button" id="landscape-next" aria-label="下一张横版作品" aria-controls="landscape-stage">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="poster-morph" class="poster-morph" aria-labelledby="poster-morph-title">
+      <div class="poster-morph-stage">
+        <div class="poster-morph-artwork">
+          <ul class="poster-morph-cards">
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-01.png" aria-haspopup="dialog"><img src="assets/poster-01.jpg" alt="镜构衣境：棕色外套女模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-02.png" aria-haspopup="dialog"><img src="assets/poster-02.jpg" alt="自然一身轻：雪地滑雪" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-03.png" aria-haspopup="dialog"><img src="assets/poster-03.jpg" alt="镜构衣境：浅色无袖外套男模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-04.png" aria-haspopup="dialog"><img src="assets/poster-04.jpg" alt="镜构衣境：蓝白运动造型男模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-05.png" aria-haspopup="dialog"><img src="assets/poster-05.jpg" alt="镜构衣境：深棕外套男模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-06.png" aria-haspopup="dialog"><img src="assets/poster-06.jpg" alt="时髦超新鲜：雪山与腕表" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-07.png" aria-haspopup="dialog"><img src="assets/poster-07.jpg" alt="时髦超新鲜：牛仔街头造型" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-08.png" aria-haspopup="dialog"><img src="assets/poster-08.jpg" alt="自然一身轻：山间徒步" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-09.png" aria-haspopup="dialog"><img src="assets/poster-09.jpg" alt="自然一身轻：暮色户外" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-10.png" aria-haspopup="dialog"><img src="assets/poster-10.jpg" alt="天猫超级时装发布：灰色大衣造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-11.png" aria-haspopup="dialog"><img src="assets/poster-11.jpg" alt="天猫超级时装发布：浅黄色运动造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-12.png" aria-haspopup="dialog"><img src="assets/poster-12.jpg" alt="天猫超级时装发布：蓝色牛仔造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-13.png" aria-haspopup="dialog"><img src="assets/poster-13.jpg" alt="天猫超级时装发布：酒红色外套造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-14.png" aria-haspopup="dialog"><img src="assets/poster-14.jpg" alt="时髦超新鲜：白色针织造型" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-15.png" aria-haspopup="dialog"><img src="assets/poster-15.jpg" alt="时髦超新鲜：银白背景与眼镜" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-16.png" aria-haspopup="dialog"><img src="assets/poster-16.jpg" alt="时髦超新鲜：黑色印花造型" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-17.png" aria-haspopup="dialog"><img src="assets/poster-17.jpg" alt="自然一身轻：公路跑步" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+            <li class="poster-morph-card">
+              <a class="poster-morph-link" href="assets/wall-poster-18.png" aria-haspopup="dialog"><img src="assets/poster-18.jpg" alt="自然一身轻：山地骑行" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+            </li>
+          </ul>
+        </div>
+        <div class="poster-morph-curtain" aria-hidden="true"></div>
+        <div class="poster-morph-copy" lang="en">
+          <h2 id="poster-morph-title" class="poster-morph-title"><span>Start with</span> <span>the (<span class="poster-morph-highlight">good</span></span> <span><span class="poster-morph-highlight">part</span>)</span></h2>
+          <p class="poster-morph-caption"><em>More works to showcase</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="wrap about-inner">
+        <div class="section-top"><span><i></i> ABOUT</span><a href="#home">返回顶部 ↑</a></div>
+        <div class="about-body">
+          <h2 id="about-title">WHO <em>I AM<span class="period" aria-hidden="true">.</span></em></h2>
+          <div class="about-profile">
+            <h3>郑云锋</h3>
+            <ul class="about-meta" aria-label="职业与联系方式">
+              <li>杭州</li>
+              <li>视觉设计师</li>
+              <li><a href="tel:+8613588753903">13588753903</a></li>
+            </ul>
+            <p>9 年设计经验，具备优秀创意思维与用户体验意识，曾担任大促活动 PM。曾在淘天业务技术、云集、阿里健康等团队担任核心角色，主导多类型重点项目。擅长团队主视觉输出、0–1 视觉策划与品牌宣发设计，精通设计流程梳理、规范落地及团队品牌文化建设。具备出色的沟通与跨团队协作能力，能高效协同多方合作伙伴推进项目落地。性格乐观，关注细节，抗压能力强，实操高效，保持持续学习的热情。</p>
+          </div>
+        </div>
+        <section class="experience" aria-labelledby="experience-title">
+          <h3 id="experience-title">个人经历</h3>
+          <div class="experience-grid">
+            <article class="experience-entry">
+              <p class="experience-date"><time datetime="2025-03">2025.3</time>—至今</p>
+              <h4>诚伯信息科技有限公司 <span class="experience-role">淘天集团业务技术（AIGC 营销视觉设计师）</span></h4>
+              <ol>
+                <li>负责并推进天猫服饰方向 AIGC 营销视觉设计，覆盖服饰类目 C 端营销活动主视觉。从确定风格方向、组织排期、推进设计和把控质量，到上线后复盘并输出文档，形成高效、高质量的 AIGC 视觉设计规范流程。</li>
+                <li>负责营销活动主视觉（KV）从创意到落地的全流程。运用 AI 绘图工具快速生成初稿、验证创意方向，并用 Photoshop 精修光影、材质与细节，产出可直接投放的主视觉。</li>
+                <li>配合品牌创意与营销策略开展构思和提案，覆盖大促、IP 活动和品类周等服饰营销场景，兼顾视觉调性与商业转化。</li>
+              </ol>
+            </article>
+            <article class="experience-entry">
+              <p class="experience-date"><time datetime="2022-06">2022.6</time>—<time datetime="2025-03">2025.3</time></p>
+              <h4>零一数科科技有限公司 <span class="experience-role">私域运营二部（C 端健康组组长）</span></h4>
+              <ol>
+                <li>负责推进中大型业务线的 C 端主题电商会场设计，覆盖分工排期、风格确定、设计推进和质量把控，组织上线后复盘并输出文档，形成规范流程。</li>
+                <li>负责产品拍摄及方案策划，围绕品牌创意策略与构思开展提案，配合品牌营销策略落地。</li>
+              </ol>
+            </article>
+            <article class="experience-entry">
+              <p class="experience-date"><time datetime="2021-07">2021.7</time>—<time datetime="2022-04">2022.4</time></p>
+              <h4>浙江集享电子商务有限公司 <span class="experience-role">（资深视觉设计师）</span></h4>
+              <ol>
+                <li>负责服饰鞋包行业的视觉设计质量把控，覆盖站内资源位和大促视觉。</li>
+                <li>结合数据分析，与运营团队优化活动视觉和页面布局。</li>
+                <li>负责行业商品内容制作，覆盖图片、页面和视频等形式。</li>
+                <li>熟悉社群素材制作要点，为商家提供设计指导。</li>
+              </ol>
+            </article>
+            <article class="experience-entry">
+              <p class="experience-date"><time datetime="2018-03">2018.3</time>—<time datetime="2021-07">2021.7</time></p>
+              <h4>阿里健康信息技术有限公司 <span class="experience-role">天猫健康平台驻场（视觉营销设计师）</span></h4>
+              <ol>
+                <li>负责以天猫为核心的健康电商创意 IP 活动，覆盖线上品牌传播和线下媒介投放。</li>
+                <li>担任营销活动设计 PM，主导天猫大促设计，并行推进多个项目。</li>
+                <li>制定和优化相关素材规范与素材审核机制。</li>
+              </ol>
+            </article>
+          </div>
+        </section>
+        <footer><a class="brand" href="#home"><span class="mark" aria-hidden="true">✳</span> WHO I AM<span class="period" aria-hidden="true">.</span></a><span>个人设计作品集</span></footer>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="project-detail" aria-labelledby="detail-title">
+    <header class="detail-top">
+      <div class="detail-heading"><h2 id="detail-title"></h2><span id="detail-type"></span></div>
+      <button id="detail-close" type="button" autofocus>返回作品</button>
+    </header>
+    <article id="detail-pages" aria-label="完整项目长图"></article>
+    <div class="detail-controls"><button id="detail-prev" type="button">上一件</button><button id="detail-next" type="button">下一件</button></div>
+  </dialog>
+  <dialog id="landscape-lightbox" aria-label="横版作品高清大图">
+    <header class="lightbox-bar">
+      <p id="landscape-image-count" aria-live="polite"></p>
+      <div class="lightbox-controls">
+        <button type="button" id="landscape-image-prev">上一张</button>
+        <button type="button" id="landscape-image-next">下一张</button>
+        <button type="button" id="landscape-image-zoom" aria-pressed="false">原图尺寸</button>
+        <button type="button" id="landscape-image-close" autofocus>关闭</button>
+      </div>
+    </header>
+    <div class="lightbox-view"><img id="landscape-full-image" alt="" decoding="async"></div>
+  </dialog>
+</body>
+</html>
