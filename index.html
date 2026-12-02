@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>WHO I AM · 个人作品集</title>
   <link rel="stylesheet" href="site.css">
+  <script src="site-media.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -28,7 +29,7 @@
           <div class="hero-top"><span><i></i> INDEPENDENT PORTFOLIO</span><span>AIGC视觉 / 营销视觉 / 品牌规范</span></div>
           <div class="hero-type" id="hero-title" role="heading" aria-level="1"><span>Design in</span> <em>Visual<span class="period">.</span></em></div>
           <div class="hero-picture">
-            <video id="hero-video" src="assets/hero.mp4" poster="assets/hero.jpg" muted loop playsinline preload="metadata" aria-label="首页视频"></video>
+            <video id="hero-video" data-src="assets/hero-hd.mp4" poster="assets/hero.jpg" muted loop playsinline preload="none" aria-label="首页视频"></video>
             <div id="hero-video-controls" class="hero-video-controls" hidden>
               <button id="hero-video-sound" type="button" aria-controls="hero-video">开启声音</button>
               <button id="hero-video-play" type="button" aria-controls="hero-video" aria-label="播放首页视频"><span aria-hidden="true">▶</span></button>
@@ -59,14 +60,14 @@
       <div class="landscape-gallery">
         <div class="landscape-viewport">
           <ul id="landscape-stage" class="landscape-stage" aria-label="横版作品">
-            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-01.png" aria-haspopup="dialog"><img src="assets/landscape-01.png" alt="循光而来，红橙灯光下的秀场人群" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
-            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-02.png" aria-haspopup="dialog"><img src="assets/landscape-02.png" alt="向新而生，红色背景下的模特群像" width="1920" height="1281" loading="lazy" decoding="async"></a></li>
-            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-03.png" aria-haspopup="dialog"><img src="assets/landscape-03.png" alt="与美相逢，暖色灯光下的时装群像" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
-            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-04.png" aria-haspopup="dialog"><img src="assets/landscape-04.png" alt="如约而至，牛仔造型模特与同伴合影" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
-            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-05.png" aria-haspopup="dialog"><img src="assets/landscape-05.png" alt="超级登山家，四位模特的户外服饰合影" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
-            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-06.png" aria-haspopup="dialog"><img src="assets/landscape-06.png" alt="超级登山家，四位模特并排向前" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
-            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-07.png" aria-haspopup="dialog"><img src="assets/landscape-07.png" alt="超级登山家旅行系列，模特佩戴墨镜和针织帽" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
-            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-08.png" aria-haspopup="dialog"><img src="assets/landscape-08.png" alt="超级登山家，四位模特跃起的户外服饰海报" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-01.png" aria-haspopup="dialog"><img src="assets/previews/landscape-01-1280.webp" srcset="assets/previews/landscape-01-640.webp 640w, assets/previews/landscape-01-1280.webp 1280w, assets/previews/landscape-01-1920.webp 1920w" sizes="(max-width: 720px) 100vw, 65vw" alt="循光而来，红橙灯光下的秀场人群" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-02.png" aria-haspopup="dialog"><img src="assets/previews/landscape-02-1280.webp" srcset="assets/previews/landscape-02-640.webp 640w, assets/previews/landscape-02-1280.webp 1280w, assets/previews/landscape-02-1920.webp 1920w" sizes="(max-width: 720px) 100vw, 65vw" alt="向新而生，红色背景下的模特群像" width="1920" height="1281" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-03.png" aria-haspopup="dialog"><img src="assets/previews/landscape-03-1280.webp" srcset="assets/previews/landscape-03-640.webp 640w, assets/previews/landscape-03-1280.webp 1280w, assets/previews/landscape-03-1920.webp 1920w" sizes="(max-width: 720px) 100vw, 65vw" alt="与美相逢，暖色灯光下的时装群像" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="天猫超级时装发布"><a href="assets/landscape-04.png" aria-haspopup="dialog"><img src="assets/previews/landscape-04-1280.webp" srcset="assets/previews/landscape-04-640.webp 640w, assets/previews/landscape-04-1280.webp 1280w, assets/previews/landscape-04-1920.webp 1920w" sizes="(max-width: 720px) 100vw, 65vw" alt="如约而至，牛仔造型模特与同伴合影" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-05.png" aria-haspopup="dialog"><img src="assets/previews/landscape-05-1280.webp" srcset="assets/previews/landscape-05-640.webp 640w, assets/previews/landscape-05-1280.webp 1280w, assets/previews/landscape-05-1920.webp 1920w" sizes="(max-width: 720px) 100vw, 65vw" alt="超级登山家，四位模特的户外服饰合影" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-06.png" aria-haspopup="dialog"><img src="assets/previews/landscape-06-1280.webp" srcset="assets/previews/landscape-06-640.webp 640w, assets/previews/landscape-06-1280.webp 1280w, assets/previews/landscape-06-1920.webp 1920w" sizes="(max-width: 720px) 100vw, 65vw" alt="超级登山家，四位模特并排向前" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-07.png" aria-haspopup="dialog"><img src="assets/previews/landscape-07-1280.webp" srcset="assets/previews/landscape-07-640.webp 640w, assets/previews/landscape-07-1280.webp 1280w, assets/previews/landscape-07-1920.webp 1920w" sizes="(max-width: 720px) 100vw, 65vw" alt="超级登山家旅行系列，模特佩戴墨镜和针织帽" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
+            <li class="landscape-card" data-series="超级登山家"><a href="assets/landscape-08.png" aria-haspopup="dialog"><img src="assets/previews/landscape-08-1280.webp" srcset="assets/previews/landscape-08-640.webp 640w, assets/previews/landscape-08-1280.webp 1280w, assets/previews/landscape-08-1920.webp 1920w" sizes="(max-width: 720px) 100vw, 65vw" alt="超级登山家，四位模特跃起的户外服饰海报" width="1920" height="1282" loading="lazy" decoding="async"></a></li>
           </ul>
         </div>
         <div class="landscape-controls" hidden>
@@ -84,58 +85,58 @@
         <div class="poster-morph-artwork">
           <ul class="poster-morph-cards">
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-01.png" aria-haspopup="dialog"><img src="assets/poster-01.jpg" alt="镜构衣境：棕色外套女模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-01.png" aria-haspopup="dialog"><img src="assets/previews/poster-01-669.webp" srcset="assets/previews/poster-01-640.webp 640w, assets/previews/poster-01-669.webp 669w" sizes="(max-width: 720px) 100vw, 65vw" alt="镜构衣境：棕色外套女模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-02.png" aria-haspopup="dialog"><img src="assets/poster-02.jpg" alt="自然一身轻：雪地滑雪" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-02.png" aria-haspopup="dialog"><img src="assets/previews/poster-02-674.webp" srcset="assets/previews/poster-02-640.webp 640w, assets/previews/poster-02-674.webp 674w" sizes="(max-width: 720px) 100vw, 65vw" alt="自然一身轻：雪地滑雪" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-03.png" aria-haspopup="dialog"><img src="assets/poster-03.jpg" alt="镜构衣境：浅色无袖外套男模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-03.png" aria-haspopup="dialog"><img src="assets/previews/poster-03-669.webp" srcset="assets/previews/poster-03-640.webp 640w, assets/previews/poster-03-669.webp 669w" sizes="(max-width: 720px) 100vw, 65vw" alt="镜构衣境：浅色无袖外套男模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-04.png" aria-haspopup="dialog"><img src="assets/poster-04.jpg" alt="镜构衣境：蓝白运动造型男模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-04.png" aria-haspopup="dialog"><img src="assets/previews/poster-04-669.webp" srcset="assets/previews/poster-04-640.webp 640w, assets/previews/poster-04-669.webp 669w" sizes="(max-width: 720px) 100vw, 65vw" alt="镜构衣境：蓝白运动造型男模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-05.png" aria-haspopup="dialog"><img src="assets/poster-05.jpg" alt="镜构衣境：深棕外套男模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-05.png" aria-haspopup="dialog"><img src="assets/previews/poster-05-669.webp" srcset="assets/previews/poster-05-640.webp 640w, assets/previews/poster-05-669.webp 669w" sizes="(max-width: 720px) 100vw, 65vw" alt="镜构衣境：深棕外套男模特" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-06.png" aria-haspopup="dialog"><img src="assets/poster-06.jpg" alt="时髦超新鲜：雪山与腕表" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-06.png" aria-haspopup="dialog"><img src="assets/previews/poster-06-691.webp" srcset="assets/previews/poster-06-640.webp 640w, assets/previews/poster-06-691.webp 691w" sizes="(max-width: 720px) 100vw, 65vw" alt="时髦超新鲜：雪山与腕表" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-07.png" aria-haspopup="dialog"><img src="assets/poster-07.jpg" alt="时髦超新鲜：牛仔街头造型" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-07.png" aria-haspopup="dialog"><img src="assets/previews/poster-07-691.webp" srcset="assets/previews/poster-07-640.webp 640w, assets/previews/poster-07-691.webp 691w" sizes="(max-width: 720px) 100vw, 65vw" alt="时髦超新鲜：牛仔街头造型" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-08.png" aria-haspopup="dialog"><img src="assets/poster-08.jpg" alt="自然一身轻：山间徒步" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-08.png" aria-haspopup="dialog"><img src="assets/previews/poster-08-674.webp" srcset="assets/previews/poster-08-640.webp 640w, assets/previews/poster-08-674.webp 674w" sizes="(max-width: 720px) 100vw, 65vw" alt="自然一身轻：山间徒步" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-09.png" aria-haspopup="dialog"><img src="assets/poster-09.jpg" alt="自然一身轻：暮色户外" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-09.png" aria-haspopup="dialog"><img src="assets/previews/poster-09-674.webp" srcset="assets/previews/poster-09-640.webp 640w, assets/previews/poster-09-674.webp 674w" sizes="(max-width: 720px) 100vw, 65vw" alt="自然一身轻：暮色户外" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-10.png" aria-haspopup="dialog"><img src="assets/poster-10.jpg" alt="天猫超级时装发布：灰色大衣造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-10.png" aria-haspopup="dialog"><img src="assets/previews/poster-10-669.webp" srcset="assets/previews/poster-10-640.webp 640w, assets/previews/poster-10-669.webp 669w" sizes="(max-width: 720px) 100vw, 65vw" alt="天猫超级时装发布：灰色大衣造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-11.png" aria-haspopup="dialog"><img src="assets/poster-11.jpg" alt="天猫超级时装发布：浅黄色运动造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-11.png" aria-haspopup="dialog"><img src="assets/previews/poster-11-669.webp" srcset="assets/previews/poster-11-640.webp 640w, assets/previews/poster-11-669.webp 669w" sizes="(max-width: 720px) 100vw, 65vw" alt="天猫超级时装发布：浅黄色运动造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-12.png" aria-haspopup="dialog"><img src="assets/poster-12.jpg" alt="天猫超级时装发布：蓝色牛仔造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-12.png" aria-haspopup="dialog"><img src="assets/previews/poster-12-669.webp" srcset="assets/previews/poster-12-640.webp 640w, assets/previews/poster-12-669.webp 669w" sizes="(max-width: 720px) 100vw, 65vw" alt="天猫超级时装发布：蓝色牛仔造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-13.png" aria-haspopup="dialog"><img src="assets/poster-13.jpg" alt="天猫超级时装发布：酒红色外套造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-13.png" aria-haspopup="dialog"><img src="assets/previews/poster-13-669.webp" srcset="assets/previews/poster-13-640.webp 640w, assets/previews/poster-13-669.webp 669w" sizes="(max-width: 720px) 100vw, 65vw" alt="天猫超级时装发布：酒红色外套造型" width="669" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-14.png" aria-haspopup="dialog"><img src="assets/poster-14.jpg" alt="时髦超新鲜：白色针织造型" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-14.png" aria-haspopup="dialog"><img src="assets/previews/poster-14-691.webp" srcset="assets/previews/poster-14-640.webp 640w, assets/previews/poster-14-691.webp 691w" sizes="(max-width: 720px) 100vw, 65vw" alt="时髦超新鲜：白色针织造型" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-15.png" aria-haspopup="dialog"><img src="assets/poster-15.jpg" alt="时髦超新鲜：银白背景与眼镜" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-15.png" aria-haspopup="dialog"><img src="assets/previews/poster-15-691.webp" srcset="assets/previews/poster-15-640.webp 640w, assets/previews/poster-15-691.webp 691w" sizes="(max-width: 720px) 100vw, 65vw" alt="时髦超新鲜：银白背景与眼镜" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-16.png" aria-haspopup="dialog"><img src="assets/poster-16.jpg" alt="时髦超新鲜：黑色印花造型" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-16.png" aria-haspopup="dialog"><img src="assets/previews/poster-16-691.webp" srcset="assets/previews/poster-16-640.webp 640w, assets/previews/poster-16-691.webp 691w" sizes="(max-width: 720px) 100vw, 65vw" alt="时髦超新鲜：黑色印花造型" width="691" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-17.png" aria-haspopup="dialog"><img src="assets/poster-17.jpg" alt="自然一身轻：公路跑步" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-17.png" aria-haspopup="dialog"><img src="assets/previews/poster-17-674.webp" srcset="assets/previews/poster-17-640.webp 640w, assets/previews/poster-17-674.webp 674w" sizes="(max-width: 720px) 100vw, 65vw" alt="自然一身轻：公路跑步" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
             <li class="poster-morph-card">
-              <a class="poster-morph-link" href="assets/wall-poster-18.png" aria-haspopup="dialog"><img src="assets/poster-18.jpg" alt="自然一身轻：山地骑行" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="poster-morph-link" href="assets/wall-poster-18.png" aria-haspopup="dialog"><img src="assets/previews/poster-18-674.webp" srcset="assets/previews/poster-18-640.webp 640w, assets/previews/poster-18-674.webp 674w" sizes="(max-width: 720px) 100vw, 65vw" alt="自然一身轻：山地骑行" width="674" height="1200" loading="lazy" decoding="async" draggable="false"></a>
             </li>
           </ul>
         </div>

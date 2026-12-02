@@ -17,7 +17,7 @@ const motionCovers = [
 ];
 
 function imageUrl(image) {
-  return `assets/${image}.jpg`;
+  return imageMedia[image]?.src || `assets/${image}.jpg`;
 }
 
 const grid = document.querySelector('#projects');
@@ -37,7 +37,7 @@ projects.forEach((project, index) => {
   card.className = 'project';
   card.setAttribute('aria-haspopup', 'dialog');
   card.style.setProperty('--tint', project.tint);
-  card.innerHTML = `<span class="project-picture"><img src="${imagePath}" alt="" loading="lazy" decoding="async"><span class="project-plus" aria-hidden="true">+</span></span><span class="project-caption"><strong>${project.title}</strong><small>${project.type}</small></span>`;
+  card.innerHTML = `<span class="project-picture"><img src="${imagePath}" srcset="${imageMedia[project.image].srcset}" sizes="(max-width: 720px) 100vw, 50vw" alt="" loading="lazy" decoding="async"><span class="project-plus" aria-hidden="true">+</span></span><span class="project-caption"><strong>${project.title}</strong><small>${project.type}</small></span>`;
   card.addEventListener('click', () => {
     opener = card;
     showProject(index);
@@ -53,6 +53,9 @@ motionCovers.forEach((cover) => {
   tile.style.setProperty('--tint', cover.tint);
   const image = document.createElement('img');
   image.src = imageUrl(cover.image);
+  image.srcset = imageMedia[cover.image].srcset;
+  image.sizes = '(max-width: 720px) 100vw, 40vw';
+  image.loading = 'lazy';
   image.alt = cover.alt;
   image.decoding = 'async';
   tile.append(image);
@@ -64,13 +67,19 @@ function showProject(index) {
   const project = projects[activeProject];
   detailTitle.textContent = project.title;
   detailType.textContent = project.type;
-  const page = document.createElement('img');
-  page.width = 1920;
-  page.height = project.detailHeight;
-  page.decoding = 'async';
-  page.alt = `${project.title}完整项目长图`;
-  page.src = imageUrl(`${project.image}-detail`);
-  detailPages.replaceChildren(page);
+  const pages = projectMedia[project.image].map((tile, index) => {
+    const page = document.createElement('img');
+    page.width = tile.width;
+    page.height = tile.height;
+    page.decoding = 'async';
+    page.loading = index === 0 ? 'eager' : 'lazy';
+    page.alt = `${project.title}项目详情，第 ${index + 1} 段`;
+    page.src = tile.src;
+    page.srcset = tile.srcset;
+    page.sizes = '(max-width: 960px) 100vw, 1920px';
+    return page;
+  });
+  detailPages.replaceChildren(...pages);
   dialog.scrollTop = 0;
   if (dialog.open) closeButton.focus({ preventScroll: true });
 }
@@ -326,7 +335,8 @@ function setupHeroVideo() {
   const soundButton = document.querySelector('#hero-video-sound');
   const icon = button.querySelector('span');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let shouldPlay = !reducedMotion.matches;
+  const manualPlayback = matchMedia('(max-width: 720px)').matches || navigator.connection?.saveData;
+  let shouldPlay = !reducedMotion.matches && !manualPlayback;
   let inView = false;
 
   function syncButton() {
@@ -336,6 +346,7 @@ function setupHeroVideo() {
 
   function syncPlayback() {
     if (shouldPlay && inView && !document.hidden) {
+      if (!video.getAttribute('src')) video.src = video.dataset.src;
       video.play().catch(syncButton);
     } else {
       video.pause();
@@ -362,7 +373,7 @@ function setupHeroVideo() {
   video.addEventListener('pause', syncButton);
   document.addEventListener('visibilitychange', syncPlayback);
   reducedMotion.addEventListener('change', () => {
-    shouldPlay = !reducedMotion.matches;
+    shouldPlay = !reducedMotion.matches && !manualPlayback;
     syncPlayback();
   });
   new IntersectionObserver(([entry]) => {
@@ -491,7 +502,15 @@ function setupImageLightbox() {
     const embedded = link.dataset.embeddedImage;
     image.alt = link.querySelector('img').alt;
     image.removeAttribute('src');
-    image.src = embedded ? `data:image/png;base64,${document.getElementById(embedded).textContent}` : link.href;
+    const name = new URL(link.href).pathname.split('/').pop().replace(/\.[^.]+$/, '');
+    const media = imageMedia[name];
+    image.src = embedded ? `data:image/png;base64,${document.getElementById(embedded).textContent}` : (media?.src || link.href);
+    if (!embedded && media) {
+      image.srcset = media.srcset;
+      image.sizes = '(max-width: 720px) 100vw, 90vw';
+    } else {
+      image.removeAttribute('srcset');
+    }
     count.textContent = `${current + 1} / ${links.length}`;
     setActualSize(false);
   }
@@ -523,6 +542,7 @@ function setupImageLightbox() {
   viewer.addEventListener('close', () => {
     if (viewer.open) return;
     image.removeAttribute('src');
+    image.removeAttribute('srcset');
     opener?.focus({ preventScroll: true });
   });
 }
