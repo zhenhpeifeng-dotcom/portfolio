@@ -1,3 +1,11 @@
+const artworkSelector = 'img, .project-picture, .flight-card, .landscape-card a, .poster-morph-link, #detail-pages, .lightbox-view';
+function suppressArtworkSave(event) {
+  if (event.target.closest?.(artworkSelector)) event.preventDefault();
+}
+
+document.addEventListener('contextmenu', suppressArtworkSave);
+document.addEventListener('dragstart', suppressArtworkSave);
+
 const projects = [
   { title: '到店打卡 点亮门店', type: 'AIGC视觉', image: 'form', tint: '#676773', detailHeight: 26334 },
   { title: '周五嗨购放价', type: 'AIGC视觉', image: 'space', tint: '#193a73', detailHeight: 26671 },
@@ -520,8 +528,10 @@ function setupImageLightbox() {
 
   groups.forEach((group) => {
     group.links.forEach((link, index) => {
+      link.addEventListener('auxclick', (event) => {
+        if (event.button === 1) event.preventDefault();
+      });
       link.addEventListener('click', (event) => {
-        if (!link.dataset.embeddedImage && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
         event.preventDefault();
         opener = link;
         links = group.links;
