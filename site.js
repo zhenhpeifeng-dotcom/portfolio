@@ -185,21 +185,20 @@ window.addEventListener('scroll', queueUpdate, { passive: true });
 window.addEventListener('resize', queueUpdate);
 syncMotion();
 
-function setupHeroParticles() {
+function setupTitleParticles(title) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (reducedMotion.matches) return;
 
-  const title = document.querySelector('#hero-title');
   const words = title.querySelector(':scope > span');
-  const visual = title.querySelector('em');
-  const accent = visual.querySelector('.period');
+  const italicWords = title.querySelector('em');
+  const accent = italicWords.querySelector('.period');
   const canvas = document.createElement('canvas');
   const mask = document.createElement('canvas');
   const context = canvas.getContext('2d');
   const sampler = mask.getContext('2d', { willReadFrequently: true });
   if (!context || !sampler) return;
 
-  canvas.className = 'hero-title-particles';
+  canvas.className = 'title-particles';
   canvas.setAttribute('aria-hidden', 'true');
   title.append(canvas);
 
@@ -212,7 +211,7 @@ function setupHeroParticles() {
 
   function baseline(element) {
     const marker = document.createElement('span');
-    marker.className = 'hero-particle-baseline';
+    marker.className = 'particle-baseline';
     element.append(marker);
     const y = marker.getBoundingClientRect().top;
     marker.remove();
@@ -233,21 +232,25 @@ function setupHeroParticles() {
     mask.height = height;
 
     const wordsBaseline = baseline(words) - bounds.top;
-    const visualBaseline = baseline(visual) - bounds.top;
+    const italicBaseline = baseline(italicWords) - bounds.top;
     const runs = [
       { node: words.firstChild, y: wordsBaseline, accent: false },
-      { node: visual.firstChild, y: visualBaseline, accent: false },
-      { node: accent.firstChild, y: visualBaseline, accent: true },
+      { node: italicWords.firstChild, y: italicBaseline, accent: false },
+      { node: accent.firstChild, y: italicBaseline, accent: true },
     ];
     const range = document.createRange();
     for (const run of runs) {
       const style = getComputedStyle(run.node.parentElement);
       sampler.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
       sampler.fillStyle = run.accent ? '#00ff00' : '#000';
+      range.setStart(run.node, run.node.length - 1);
+      range.setEnd(run.node, run.node.length);
+      const lastLineTop = range.getBoundingClientRect().top;
       for (let index = 0; index < run.node.length; index++) {
         range.setStart(run.node, index);
         range.setEnd(run.node, index + 1);
-        sampler.fillText(run.node.data[index], range.getBoundingClientRect().left - bounds.left, run.y);
+        const glyph = range.getBoundingClientRect();
+        sampler.fillText(run.node.data[index], glyph.left - bounds.left, run.y + glyph.top - lastLineTop);
       }
     }
 
@@ -279,7 +282,7 @@ function setupHeroParticles() {
     window.removeEventListener('resize', finish);
     reducedMotion.removeEventListener('change', finish);
     title.classList.remove('has-particles');
-    title.style.removeProperty('--hero-title-fill');
+    title.style.removeProperty('--title-fill');
     canvas.remove();
   }
 
@@ -290,7 +293,7 @@ function setupHeroParticles() {
       finish();
       return;
     }
-    if (age >= 760) title.style.setProperty('--hero-title-fill', ease((age - 760) / 190));
+    if (age >= 760) title.style.setProperty('--title-fill', ease((age - 760) / 190));
     context.clearRect(0, 0, width, height);
     context.globalAlpha = .38 + .62 * ease(age / 650);
 
@@ -313,7 +316,7 @@ function setupHeroParticles() {
       if (!entry.isIntersecting) finish();
       return;
     }
-    if (!entry.isIntersecting) return;
+    if (entry.intersectionRatio < .32) return;
     if (!buildMask()) {
       finish();
       return;
@@ -321,12 +324,12 @@ function setupHeroParticles() {
     title.classList.add('has-particles');
     window.addEventListener('resize', finish);
     frame = requestAnimationFrame(draw);
-  });
+  }, { threshold: [0, .32] });
   observer.observe(title);
   reducedMotion.addEventListener('change', finish);
 }
 
-setupHeroParticles();
+document.querySelectorAll('.particle-title').forEach(setupTitleParticles);
 
 function setupHeroVideo() {
   const video = document.querySelector('#hero-video');
@@ -558,7 +561,11 @@ function setupPosterMorph() {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const compactLayout = matchMedia('(max-width: 720px)');
   const duration = 1000;
+  const posterFrameSteps = 40;
+  const posterTravel = .55;
+  const curtainEnd = .94;
   let animations = [];
+  let copyReveal;
   let layout;
   let frame = 0;
   let progress;
@@ -656,10 +663,10 @@ function setupPosterMorph() {
     const spreadPose = ringPose(index, cardWidth, 1);
     const cardHeight = cardWidth * 16 / 9;
     // Sample the projective poses once so scroll updates only seek the animations.
-    return Array.from({ length: 41 }, (_, sample) => {
-      const offset = sample / 40;
+    return Array.from({ length: posterFrameSteps + 1 }, (_, sample) => {
+      const offset = sample / posterFrameSteps;
       const spread = ease(clamp(offset / .38));
-      const phase = clamp((offset - destination.entry) / .55);
+      const phase = clamp((offset - destination.entry) / posterTravel);
       const ringLift = entryLift * (1 - ease(clamp(offset / .42)));
       const lift = ringLift + Math.sin(Math.PI * phase) ** 2 * cardHeight * .27;
       const weight = ease(phase);
@@ -684,21 +691,27 @@ function setupPosterMorph() {
     const distance = Math.max(1, section.offsetHeight - height + lead);
     stage.style.setProperty('--morph-card-width', `${cardWidth}px`);
     animations = cards.map((card, index) => pausedAnimation(card, posterFrames(destinations[index], index, cardWidth, entryLift)));
-    const copyStart = compact ? 'translateY(16px)' : 'translateY(calc(-50% + 24px))';
-    const copyEnd = compact ? 'translateY(0)' : 'translateY(-50%)';
-    animations.push(pausedAnimation(copy, [
-      { offset: 0, opacity: 0, transform: copyStart },
-      { offset: .69, opacity: 0, transform: copyStart, easing: 'ease-out' },
-      { offset: .97, opacity: 1, transform: copyEnd },
-      { offset: 1, opacity: 1, transform: copyEnd },
-    ]));
     if (!compact) animations.push(pausedAnimation(curtain, [
       { offset: 0, transform: 'translateX(100%)' },
       { offset: .62, transform: 'translateX(100%)', easing: 'ease-in-out' },
-      { offset: .94, transform: 'translateX(0)' },
+      { offset: curtainEnd, transform: 'translateX(0)' },
       { offset: 1, transform: 'translateX(0)' },
     ]));
-    return { start: sectionTop - stickyTop - lead, distance };
+    const lastArrival = Math.max(...destinations.map(({ entry }) => entry + posterTravel));
+    const postersSettled = Math.ceil(lastArrival * posterFrameSteps) / posterFrameSteps;
+    return { start: sectionTop - stickyTop - lead, distance, compact, settledAt: Math.max(postersSettled, compact ? 0 : curtainEnd) };
+  }
+
+  function syncCopyReveal() {
+    if (progress < layout.settledAt) {
+      copyReveal?.cancel();
+      copyReveal = undefined;
+    } else if (!copyReveal) {
+      copyReveal = copy.animate([
+        { opacity: 0, transform: layout.compact ? 'translateY(14px)' : 'translateY(calc(-50% + 20px))' },
+        { opacity: 1, transform: layout.compact ? 'translateY(0)' : 'translateY(-50%)' },
+      ], { delay: 70, duration: 540, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'both' });
+    }
   }
 
   function render(time) {
@@ -711,6 +724,7 @@ function setupPosterMorph() {
     if (smoothed !== progress) {
       progress = smoothed;
       animations.forEach((animation) => { animation.currentTime = progress * duration; });
+      syncCopyReveal();
     }
     previousTime = progress === target ? undefined : time;
     if (progress !== target) frame = requestAnimationFrame(render);
@@ -723,6 +737,8 @@ function setupPosterMorph() {
   function resize() {
     animations.forEach((animation) => animation.cancel());
     animations = [];
+    copyReveal?.cancel();
+    copyReveal = undefined;
     layout = undefined;
     progress = undefined;
     previousTime = undefined;
